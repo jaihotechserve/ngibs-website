@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Reference - NGIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <style>
+        .doc-alert {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+        .doc-alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+        .prose-container table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.9375rem;
+        }
+        .prose-container th, .prose-container td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .prose-container th {
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-gray);
+        }
+        .prose-container kbd {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-light);
+            border-radius: 0.25rem;
+            padding: 0.15rem 0.4rem;
+            font-family: inherit;
+            font-size: 0.875em;
+            color: var(--text-primary);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tech.html" class="nav-link">Technologies</a>
+                <a href="docs.html" class="nav-link">Documentation</a>
+                <a href="model_guide.html" class="nav-link">Model Guide</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="tech.html" class="mobile-nav-link">Technologies</a>
+            <a href="docs.html" class="mobile-nav-link">Documentation</a>
+            <a href="model_guide.html" class="mobile-nav-link">Model Guide</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container fade-section">
+            <h1 class="page-title">Technical Reference</h1>
+            <p class="page-subtitle">A cheat sheet for shortcuts, configuration file parameters, CLI flags, and local paths.</p>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <div class="prose-container fade-section">
+            
+            <h2>Keyboard Shortcuts</h2>
+            <p>Navigate the PyQt6 interface without taking your hands off the keyboard.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Shortcut</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
+                        <td>Focus chat input box</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Ctrl</kbd> + <kbd>/</kbd></td>
+                        <td>Cycle through Search Modes (Quick -> Live -> Deep -> Context)</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+                        <td>Create a New Chat Space</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Ctrl</kbd> + <kbd>B</kbd></td>
+                        <td>Toggle left sidebar (Show/Hide Chat History)</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td>
+                        <td>Open Settings panel</td>
+                    </tr>
+                    <tr>
+                        <td><kbd>Esc</kbd></td>
+                        <td>Cancel active Deep Search loop or generation</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>CLI Flags</h2>
+            <p>If you are launching NGIBS from the terminal or modifying the executable shortcut, you can pass the following arguments:</p>
+            <ul>
+                <li><code>--debug</code> : Enables verbose LangChain output and HTTP tracing in the console.</li>
+                <li><code>--host [URL]</code> : Override the default Ollama API address (e.g., <code>--host http://192.168.1.100:11434</code> for a networked inference server).</li>
+                <li><code>--reset-db</code> : <span style="color: var(--accent-red); font-weight: 600;">Warning.</span> Wipes the local ChromaDB vector store upon initialization. Use this if your context memory becomes corrupted.</li>
+            </ul>
+
+            <h2>Configuration File</h2>
+            <p>NGIBS stores its persistent settings in a JSON configuration file. You can edit this file manually while the application is closed.</p>
+            
+            <pre><code>{
+  "ollama_host": "http://localhost:11434",
+  "default_model": "mistral-nemo",
+  "max_recursive_depth": 3,
+  "theme": "dark",
+  "system_prompt": "You are NGIBS. Provide concise, highly accurate, and cited answers.",
+  "auto_save_exports": true
+}</code></pre>
+
+            <h3>Config Keys Explained</h3>
+            <ul>
+                <li><code>max_recursive_depth</code>: Defines how many times a Deep Search loop is allowed to fail/retry before forcing a final summary. Maximum recommended is 5.</li>
+                <li><code>system_prompt</code>: The invisible base instructions fed to the LLM at the start of every chat space.</li>
+            </ul>
+
+            <h2>Local Directory Paths</h2>
+            <p>Want to manually backup your data or wipe the slate clean? Here is where NGIBS stores your files based on your OS:</p>
+            <ul>
+                <li><strong>Windows:</strong> <code>%APPDATA%\NGIBS\</code></li>
+                <li><strong>macOS:</strong> <code>~/Library/Application Support/NGIBS/</code></li>
+                <li><strong>Linux:</strong> <code>~/.config/ngibs/</code></li>
+            </ul>
+            <p>Inside this directory, you will find:</p>
+            <ul>
+                <li><code>/chroma_db/</code> - The vector storage for your uploaded files and context.</li>
+                <li><code>/chats/</code> - SQLite database containing your message histories.</li>
+                <li><code>/exports/</code> - Default save location for generated reports.</li>
+            </ul>
+
+            <h2>Supported Export Formats</h2>
+            <p>When using Deep Search, you can command the AI to export its findings natively. NGIBS parses the output through Python rendering libraries to generate clean files.</p>
+            
+            <div class="doc-alert">
+                <strong>How to trigger:</strong> Simply append <em>"Export this as a PDF"</em> or <em>"Save as a Word Doc"</em> to the end of your Deep Search prompt.
+            </div>
+
+            <ul>
+                <li><strong>Markdown (<code>.md</code>):</strong> Raw, unstyled text. Best for copying into GitHub or Notion.</li>
+                <li><strong>PDF (<code>.pdf</code>):</strong> Rendered via <code>ReportLab</code>. Includes formatting, bold text, and clickable citation links.</li>
+                <li><strong>Word (<code>.docx</code>):</strong> Rendered via <code>python-docx</code>. Best for editing the report later.</li>
+            </ul>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">Jaiho Labs</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="tech.html" class="footer-link">Technologies</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link">Model Guide</a>
+                        <a href="ref.html" class="footer-link" style="color: var(--text-primary);">Reference</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="status">
+                    <span class="status-dot">
+                        <span class="status-dot-ping"></span>
+                        <span class="status-dot-inner"></span>
+                    </span>
+                    A product of Jaiho Labs
+                </div>
+                <p class="footer-copyright">© 2026 NGIBS. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

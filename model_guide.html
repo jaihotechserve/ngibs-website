@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Guide - NGIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    
+    <style>
+        .doc-alert {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--accent-amber);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+        .doc-alert strong {
+            color: #d97706;
+        }
+        .model-card {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-light);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .model-card h4 {
+            margin-top: 0 !important;
+            margin-bottom: 0.5rem !important;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .model-card code {
+            background: white !important;
+            color: var(--text-primary) !important;
+            border: 1px solid rgba(0,0,0,0.1) !important;
+        }
+        .model-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tech.html" class="nav-link">Technologies</a>
+                <a href="docs.html" class="nav-link">Documentation</a>
+                <a href="model_guide.html" class="nav-link" style="color: var(--text-primary);">Model Guide</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="tech.html" class="mobile-nav-link">Technologies</a>
+            <a href="docs.html" class="mobile-nav-link">Documentation</a>
+            <a href="model_guide.html" class="mobile-nav-link">Model Guide</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container fade-section">
+            <h1 class="page-title">Recommended Models</h1>
+            <p class="page-subtitle">NGIBS is model-agnostic, but performance is hardware-dependent. Choose the right Ollama model for your machine.</p>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <div class="prose-container fade-section">
+            
+            <p>Because NGIBS orchestrates complex reasoning loops (especially in <strong>Deep Search</strong> mode), the underlying LLM needs to be competent at tool-use, context aggregation, and logic. A model that is too small might hallucinate during research; a model that is too large will bottleneck your system.</p>
+
+            <div class="doc-alert">
+                <strong>VRAM is King:</strong> For the best generation speeds, your chosen model should fit entirely within your GPU's VRAM. If it spills over into system RAM, token generation will slow down significantly.
+            </div>
+
+            <h2>Hardware Tiers</h2>
+            
+            <h3>Tier 1: 8GB RAM (Laptops & Older PCs)</h3>
+            <p>Stick to lightweight models (under 9 Billion parameters). They are fast, responsive, and take up very little space, but they may occasionally struggle with the heaviest Deep Search recursive reasoning.</p>
+            
+            <div class="model-card">
+                <h4>Llama 3.1 (8B) <span class="model-tag">Generalist</span></h4>
+                <p>The gold standard for small models. Unbelievably smart for its size and perfectly capable of handling Live Search scraping.</p>
+                <code>ollama run llama3.1:8b</code>
+            </div>
+            
+            <div class="model-card">
+                <h4>Phi-3 Mini <span class="model-tag">Code / Logic</span></h4>
+                <p>Microsoft's tiny model punches way above its weight class. Very fast, ideal for Quick Search programming questions.</p>
+                <code>ollama run phi3</code>
+            </div>
+
+            <h3>Tier 2: 16GB - 32GB RAM (Modern Workstations)</h3>
+            <p>The sweet spot for NGIBS. These models have excellent multi-step context aggregation and handle agentic workflows brilliantly.</p>
+            
+            <div class="model-card">
+                <h4>Mistral NeMo (12B) <span class="model-tag">Highly Recommended</span></h4>
+                <p>Built jointly by Mistral and NVIDIA, this model has a massive 128k context window, making it the absolute best choice for reading massive documents and scraping long web pages.</p>
+                <code>ollama run mistral-nemo</code>
+            </div>
+
+            <div class="model-card">
+                <h4>Command-R (35B) <span class="model-tag">RAG Specialist</span></h4>
+                <p>Cohere designed this model specifically for Retrieval-Augmented Generation (RAG) and tool use. If you have 32GB of RAM, this is the ultimate Deep Search engine.</p>
+                <code>ollama run command-r</code>
+            </div>
+
+            <h3>Tier 3: 64GB+ RAM / Multiple GPUs</h3>
+            <p>For running massive models locally to achieve unparalleled reasoning. Expect GPT-4 class logic running entirely offline.</p>
+            
+            <div class="model-card">
+                <h4>Llama 3.1 (70B) <span class="model-tag">Enterprise Logic</span></h4>
+                <p>Massive, brilliant, and highly capable. It will rarely make logical errors during Deep Search compilation.</p>
+                <code>ollama run llama3.1:70b</code>
+            </div>
+
+            <div class="model-card">
+                <h4>Qwen 2.5 (72B) <span class="model-tag">Heavy Duty</span></h4>
+                <p>Incredible coding and multi-lingual capabilities. A behemoth that requires serious hardware.</p>
+                <code>ollama run qwen2.5:72b</code>
+            </div>
+
+            <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-light);">
+
+            <h2>Embedding Models (For Vector Memory)</h2>
+            <p>If you plan to use the <strong>Context Aware</strong> mode or upload <strong>File Attachments</strong>, NGIBS uses ChromaDB to store vector embeddings. You need a dedicated, tiny embedding model to convert your text into math.</p>
+
+            <div class="model-card">
+                <h4>Nomic Embed Text <span class="model-tag">Default</span></h4>
+                <p>A highly efficient embedding model that maps text locally. Fast, accurate, and requires almost zero resources.</p>
+                <code>ollama pull nomic-embed-text</code>
+            </div>
+
+            <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-light);">
+
+            <h2>Changing Models in NGIBS</h2>
+            <p>You do not need to use the terminal to switch models once Ollama is installed.</p>
+            <ol>
+                <li>Open NGIBS.</li>
+                <li>Navigate to <strong>Settings > LLM Manager</strong>.</li>
+                <li>To download a new model, type its registry name (e.g., <code>mistral-nemo</code>) in the text box and click <strong>Pull Model</strong>. NGIBS will display a progress bar as it downloads.</li>
+                <li>To switch the active model, use the dropdown menu at the top of your chat window. You can swap models mid-conversation seamlessly.</li>
+            </ol>
+            
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">Jaiho Labs</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="tech.html" class="footer-link">Technologies</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link" style="color: var(--text-primary);">Model Guide</a>
+                        <a href="ref.html" class="footer-link">Reference</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="status">
+                    <span class="status-dot">
+                        <span class="status-dot-ping"></span>
+                        <span class="status-dot-inner"></span>
+                    </span>
+                    A product of Jaiho Labs
+                </div>
+                <p class="footer-copyright">© 2026 NGIBS. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

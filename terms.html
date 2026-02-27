@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - NGIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    
+    <style>
+        .doc-alert {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+        .doc-alert strong {
+            color: var(--accent-red);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tech.html" class="nav-link">Technologies</a>
+                <a href="docs.html" class="nav-link">Documentation</a>
+                <a href="model_guide.html" class="nav-link">Model Guide</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="tech.html" class="mobile-nav-link">Technologies</a>
+            <a href="docs.html" class="mobile-nav-link">Documentation</a>
+            <a href="model_guide.html" class="mobile-nav-link">Model Guide</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container fade-section">
+            <h1 class="page-title">Terms of Service</h1>
+            <p class="page-subtitle">Usage agreements, liability limitations, and the rules of engagement.</p>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <div class="prose-container fade-section">
+            <h2>MIT License Agreement</h2>
+            <p>NGIBS is open-source software distributed under the MIT License. By downloading, installing, or running the software, you agree to the conditions established herein.</p>
+
+            <div class="doc-alert">
+                <strong>TL;DR:</strong> You can do whatever you want with this software, including using it commercially. However, we are not responsible if it breaks, hallucinates, or causes your computer to catch fire.
+            </div>
+
+            <h3>1. Disclaimer of Warranty</h3>
+            <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</p>
+            <p>In no event shall Jaiho Labs, the developers, or copyright holders be liable for any claim, damages, or other liability, whether in an action of contract, tort or otherwise, arising from, out of, or in connection with the software or the use or other dealings in the software.</p>
+            <p>Specifically regarding AI features: NGIBS relies on probabilistic Large Language Models. Jaiho Labs is <strong>not responsible for any AI hallucinations, inaccurate data, offensive outputs, or deleted files</strong> resulting from the use of this software.</p>
+
+            <h3>2. Acceptable Use & Web Scraping</h3>
+            <p>NGIBS includes agentic features ("Live Search" and "Deep Search") that automatically make HTTP requests to third-party domains (such as DuckDuckGo, Wikipedia, and other websites).</p>
+            <ul>
+                <li>You are solely responsible for ensuring your use of these features adheres to the Terms of Service of the websites being scraped.</li>
+                <li>You agree not to use NGIBS to maliciously DDoS, spam, or overwhelm external APIs or websites.</li>
+                <li>Jaiho Labs does not proxy or proxy-mask your traffic. All requests originate from your local machine and your IP address.</li>
+            </ul>
+
+            <h3>3. AI Output Ownership</h3>
+            <p>Because NGIBS runs locally on your hardware, Jaiho Labs claims absolutely <strong>no ownership, copyright, or rights</strong> to any reports, code, text, PDFs, or Markdown files generated by the software.</p>
+            <p>You own your inputs, you own your database, and you own the AI's outputs. You are free to use generated materials for commercial, academic, or personal purposes without attributing Jaiho Labs.</p>
+
+            <h3>4. Third-Party Dependencies</h3>
+            <p>NGIBS acts as an orchestrator for several third-party, open-source technologies. Your use of NGIBS is also subject to the licenses of these dependencies, including but not limited to:</p>
+            <ul>
+                <li><strong>Ollama:</strong> MIT License</li>
+                <li><strong>Python & PyQt6:</strong> PSF License & GPL v3 / Commercial</li>
+                <li><strong>LangChain & ChromaDB:</strong> MIT / Apache 2.0 Licenses</li>
+                <li><strong>LLM Weights:</strong> Models downloaded via Ollama (e.g., Llama 3, Mistral) are subject to their creators' respective acceptable use policies and licenses (e.g., Meta's Llama 3 Community License).</li>
+            </ul>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">Jaiho Labs</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System. Privacy, Speed, and Security.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="tech.html" class="footer-link">Technologies</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link" style="color: var(--text-primary);">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link">Model Guide</a>
+                        <a href="ref.html" class="footer-link">Reference</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="status">
+                    <span class="status-dot">
+                        <span class="status-dot-ping"></span>
+                        <span class="status-dot-inner"></span>
+                    </span>
+                    A product of Jaiho Labs
+                </div>
+                <p class="footer-copyright">© 2026 NGIBS. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

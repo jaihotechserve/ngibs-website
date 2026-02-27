@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - NGIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    
+    <style>
+        /* Extra styles specific to docs page for better readability */
+        .doc-alert {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+        .doc-alert strong {
+            color: var(--accent-blue);
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-light);
+            margin: 3rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tech.html" class="nav-link">Technologies</a>
+                <a href="docs.html" class="nav-link" style="color: var(--text-primary);">Documentation</a>
+                <a href="model_guide.html" class="nav-link">Model Guide</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="tech.html" class="mobile-nav-link">Technologies</a>
+            <a href="docs.html" class="mobile-nav-link">Documentation</a>
+            <a href="model_guide.html" class="mobile-nav-link">Model Guide</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container fade-section">
+            <h1 class="page-title">Documentation</h1>
+            <p class="page-subtitle">Learn how to install, configure, and master the Next Generation Intelligent Browsing System.</p>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <div class="prose-container fade-section">
+            
+            <h2>1. Getting Started</h2>
+            <p>NGIBS is designed to act as an orchestrator for local LLMs. To function, it requires a local inference server to talk to. We strictly use and support <strong>Ollama</strong>.</p>
+            
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Windows 10/11, macOS, or Linux</li>
+                <li><a href="https://ollama.com" target="_blank">Ollama</a> installed and running locally</li>
+                <li>At least 8GB of RAM (16GB+ recommended for 7B+ parameter models)</li>
+            </ul>
+
+            <div class="doc-alert">
+                <strong>Note:</strong> Ensure Ollama is running in the background before launching NGIBS. By default, NGIBS will look for the Ollama API at <code>http://localhost:11434</code>.
+            </div>
+
+            <h3>Installation (Pre-built Binaries)</h3>
+            <p>If you downloaded the `.exe` (Windows) or `.AppImage` (Linux) release:</p>
+            <ol>
+                <li>Double click the executable.</li>
+                <li>On first launch, NGIBS will verify the connection to Ollama and initialize the local ChromaDB vector storage in your AppData/Home directory.</li>
+            </ol>
+
+            <h3>Installation (From Source)</h3>
+            <p>For developers who want to run NGIBS via Python directly:</p>
+            <pre><code>git clone https://github.com/avarshvir/ngibs.git
+cd ngibs
+python -m venv venv
+
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On Linux/Mac:
+source venv/bin/activate
+
+pip install -r requirements.txt
+python main.py</code></pre>
+
+            <hr>
+
+            <h2>2. The Four Core Modes</h2>
+            <p>NGIBS uses a dynamic reasoning router. Depending on which button you toggle in the chat interface, the system alters its operational flow entirely.</p>
+
+            <h3>Quick Search</h3>
+            <p><strong>Behavior:</strong> Direct LLM Inference.<br>
+            When toggled, your prompt is sent directly to the local LLM along with the current session's memory. This is completely offline and the fastest way to get general knowledge or coding assistance.</p>
+
+            <h3>Live Search</h3>
+            <p><strong>Behavior:</strong> Single-pass Web Scraping + Inference.<br>
+            The system intercepts your prompt and decides if external data is needed. If yes, it pings the DuckDuckGo API, pulls URLs, and scrapes the raw text using BeautifulSoup. This text is injected into the LLM's context window, forcing the model to answer based <em>only</em> on the newly retrieved facts. Sources are appended as citations.</p>
+
+            <h3>Deep Search</h3>
+            <p><strong>Behavior:</strong> Agentic Recursive Reasoning.<br>
+            The most powerful feature. NGIBS breaks your prompt into sub-queries. It searches the web, reads pages, evaluates if it has enough information, and if not, searches again. Once it gathers enough verified data, it compiles a structured report and saves it locally as a <code>.md</code>, <code>.pdf</code>, or <code>.docx</code> file.</p>
+
+            <h3>Context Aware</h3>
+            <p><strong>Behavior:</strong> Long-term Vector Memory.<br>
+            This mode leverages ChromaDB. Instead of just looking at the last 10 messages, NGIBS embeds your current prompt into a vector, searches your <em>entire historical database</em> for relevant past conversations or uploaded files, and brings them into the active context window.</p>
+
+            <hr>
+
+            <h2>3. Local File Attachments (RAG)</h2>
+            <p>You can drag and drop files directly into the NGIBS chat input. This initiates a local Retrieval-Augmented Generation (RAG) workflow.</p>
+            
+            <h3>Supported Formats</h3>
+            <ul>
+                <li>PDFs (<code>.pdf</code>)</li>
+                <li>Word Documents (<code>.docx</code>)</li>
+                <li>Plain Text & Code (<code>.txt</code>, <code>.py</code>, <code>.cpp</code>, <code>.js</code>, etc.)</li>
+                <li>CSV Data (<code>.csv</code>)</li>
+            </ul>
+
+            <p>When a file is attached, NGIBS uses LangChain to chunk the text, embeds it using a lightweight local embedding model, and stores it in your ChromaDB. You can then interrogate the document in "Quick Search" or "Context Aware" mode without the file ever leaving your PC.</p>
+
+            <hr>
+
+            <h2>4. LLM & Memory Management</h2>
+            <p>Unlike cloud platforms, you are the administrator of your AI.</p>
+
+            <h3>Managing Models</h3>
+            <p>Click the <strong>Settings (Gear) Icon</strong> in the sidebar to open the LLM Manager. From here, you can:</p>
+            <ul>
+                <li><strong>Pull Models:</strong> Type the name of an Ollama registry model (e.g., <code>phi3</code>, <code>mistral-nemo</code>) and click Pull. NGIBS will download it directly via the Ollama API.</li>
+                <li><strong>Delete Models:</strong> Free up hard drive space by deleting unused models.</li>
+                <li><strong>Swap Models:</strong> Use the dropdown at the top of the chat window to switch models mid-conversation (e.g., use a 3B model for a simple question, then swap to an 8B model for code generation).</li>
+            </ul>
+
+            <h3>System Tone (System Prompts)</h3>
+            <p>In the Settings menu, you can alter the fundamental personality of the AI. By changing the "System Tone", you rewrite the invisible base prompt the LLM receives. Want the AI to act like a Senior Python Developer who gives concise answers? Set it here.</p>
+            
+            <h3>Memory Management</h3>
+            <p>Under the "Memory" tab in settings, you can wipe individual chat spaces, clear short-term memory, or permanently flush the ChromaDB vector database if you need to strictly sanitize your environment.</p>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">Jaiho Labs</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="tech.html" class="footer-link">Technologies</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link">Model Guide</a>
+                        <a href="ref.html" class="footer-link">Reference</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

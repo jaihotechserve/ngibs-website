@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGIBS - Next Gen. Intelligent Browsing System by Jaiho Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-white: #ffffff;
+            --bg-light: #fafafa;
+            --bg-gray: #f5f5f7;
+            --text-primary: #171717;
+            --text-secondary: #737373;
+            --text-muted: #a3a3a3;
+            --border-light: #e5e5e5;
+            --accent-blue: #3b82f6;
+            --accent-emerald: #10b981;
+            --accent-red: #ef4444;
+            --black: #0a0a0a;
+            --dark-card: #111111;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-white);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.4;
+        }
+
+        .glow-1 {
+            top: -20%;
+            left: 20%;
+            width: 800px;
+            height: 800px;
+            background: #dbeafe;
+        }
+
+        .glow-2 {
+            top: 10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: #e0e7ff;
+        }
+
+        /* Fade In Animation */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(48px) scale(0.98);
+            transition: all 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .fade-left {
+            transform: translateX(-32px) scale(0.95);
+        }
+
+        .fade-right {
+            transform: translateX(32px) scale(0.95);
+        }
+
+        .fade-left.visible, .fade-right.visible {
+            transform: translateX(0) scale(1);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            width: 100%;
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            padding: 0 1rem;
+            transition: all 500ms ease-in-out;
+        }
+
+        .navbar.scrolled {
+            top: 1.5rem;
+        }
+
+        .navbar:not(.scrolled) {
+            top: 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 500ms ease-in-out;
+            width: 100%;
+            max-width: 80rem;
+            padding: 2rem 1.5rem;
+            background: transparent;
+        }
+
+        .navbar.scrolled .nav-container {
+            max-width: 56rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 9999px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(229, 229, 229, 0.5);
+            padding: 0.75rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 1rem;
+            height: 1rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 150ms;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-actions {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            transition: all 150ms;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #262626;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-lg {
+            height: 3rem;
+            padding: 0 2rem;
+            font-size: 0.9375rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--text-primary);
+        }
+
+        .btn-white:hover {
+            background: var(--bg-gray);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-light);
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .mobile-menu {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(24px);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-nav-link {
+            text-align: left;
+            font-size: 1.125rem;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: #262626;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .mobile-nav-link:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 10;
+            padding-top: 11rem;
+            padding-bottom: 6rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(245, 245, 247, 0.5);
+            border: 1px solid rgba(229, 229, 229, 0.5);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .badge-dot {
+            width: 0.375rem;
+            height: 0.375rem;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.05;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title span {
+            color: var(--text-muted);
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.625;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 6rem;
+        }
+
+        /* UI Mockup */
+        .mockup-container {
+            position: relative;
+            max-width: 64rem;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .mockup-glow {
+            position: absolute;
+            inset: -0.25rem;
+            background: linear-gradient(to bottom, #e5e5e5, transparent);
+            border-radius: 2rem;
+            filter: blur(20px);
+            opacity: 0.5;
+        }
+
+        .mockup {
+            position: relative;
+            background: var(--black);
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .mockup-header {
+            background: var(--dark-card);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .window-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mockup-badge {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .mockup-body {
+            display: flex;
+            height: 450px;
+        }
+
+        .mockup-sidebar {
+            display: none;
+            width: 16rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--black);
+            flex-direction: column;
+            padding: 1rem;
+        }
+        
+        .new-chat-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: white;
+            color: black;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .sidebar-title {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            padding: 0 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem;
+            border-radius: 0.75rem;
+            cursor: default;
+            transition: all 150ms;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-item:not(.active) {
+            color: var(--text-muted);
+        }
+
+        .sidebar-item:not(.active):hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #d4d4d4;
+        }
+
+        .sidebar-item svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .sidebar-item span {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .mockup-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--black);
+            position: relative;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: white;
+            color: black;
+            padding: 0.75rem 1.25rem;
+            border-radius: 1rem;
+            border-top-right-radius: 0.25rem;
+            max-width: 80%;
+            font-size: 0.9375rem;
+            line-height: 1.625;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-system {
+            align-self: flex-start;
+            max-width: 85%;
+        }
+
+        .system-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .system-header svg {
+            width: 0.75rem;
+            height: 0.75rem;
+            color: var(--accent-blue);
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .system-content {
+            color: #d4d4d4;
+            font-size: 0.9375rem;
+            line-height: 1.625;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.25rem;
+            border-radius: 1rem;
+        }
+
+        .system-content p {
+            margin-bottom: 1rem;
+        }
+
+        .system-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .citation {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            margin-left: 0.25rem;
+            cursor: pointer;
+            transition: background 150ms;
+        }
+
+        .file-export-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            color: white;
+            font-size: 0.875rem;
+        }
+
+        .chat-input {
+            padding: 1.5rem;
+        }
+
+        .search-mode-toggles {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .mode-btn {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .mode-btn.active-deep {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .input-container {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 0.75rem;
+            padding-left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-container svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .input-container input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 0.9375rem;
+        }
+
+        .input-container input::placeholder {
+            color: #525252;
+        }
+
+        .send-btn {
+            width: 2rem;
+            height: 2rem;
+            background: white;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .send-btn svg {
+            width: 1rem;
+            height: 1rem;
+            color: black;
+        }
+
+        /* Stats Section */
+        .stats {
+            position: relative;
+            z-index: 10;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-light);
+        }
+
+        .stats-grid {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-left: 3rem;
+            border-left: 1px solid var(--border-light);
+        }
+
+        .stat-item:first-child {
+            padding-left: 0;
+            border-left: none;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+        }
+
+        /* Architecture Section */
+        .architecture {
+            position: relative;
+            z-index: 10;
+            padding: 8rem 0;
+            background: var(--bg-white);
+        }
+
+        .container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.1;
+            max-width: 42rem;
+        }
+
+        .section-title span {
+            color: var(--text-muted);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            auto-rows: minmax(280px, auto);
+        }
+
+        .bento-card {
+            background: var(--bg-gray);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card-dark {
+            background: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bento-card-amber {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .bento-icon {
+            width: 2rem;
+            height: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .bento-card-dark .bento-icon {
+            color: white;
+        }
+
+        .bento-card:not(.bento-card-dark) .bento-icon {
+            color: var(--text-primary);
+        }
+
+        .bento-card-amber .bento-icon {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .bento-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.75rem;
+        }
+
+        .bento-card-dark .bento-title {
+            color: white;
+        }
+
+        .bento-card:not(.bento-card-dark) .bento-title {
+            color: var(--text-primary);
+        }
+
+        .bento-desc {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.625;
+            max-width: 28rem;
+        }
+
+        .bento-card-dark .bento-desc {
+            color: #a3a3a3;
+        }
+
+        .bento-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.25rem 0.75rem;
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .bento-visual {
+            width: 100%;
+            max-width: 14rem;
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+
+        .visual-bar {
+            height: 1.5rem;
+            background: var(--bg-gray);
+            border-radius: 0.5rem;
+        }
+
+        .visual-bar:nth-child(2) {
+            background: var(--text-primary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 0.75rem;
+        }
+
+        .visual-bar:nth-child(2)::after {
+            content: '';
+            width: 0.375rem;
+            height: 0.375rem;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            position: relative;
+            z-index: 10;
+            padding: 8rem 0;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .capability-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 8rem;
+        }
+
+        .capability-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .capability-row.reverse {
+            flex-direction: column;
+        }
+
+        .capability-visual {
+            flex: 1;
+            width: 100%;
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, rgba(128, 128, 128, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(128, 128, 128, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .capability-visual-dark {
+            background: var(--text-primary);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .node-graph {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .node {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            width: 12rem;
+        }
+
+        .node:nth-child(1) {
+            margin-left: 2rem;
+        }
+
+        .node:nth-child(2) {
+            background: var(--text-primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 14rem;
+            margin-left: -1rem;
+            position: relative;
+            z-index: 20;
+        }
+
+        .node:nth-child(3) {
+            margin-left: 3rem;
+        }
+
+        .node-bar {
+            height: 0.5rem;
+            background: var(--bg-gray);
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            width: 3rem;
+        }
+
+        .node-content {
+            height: 0.75rem;
+            background: var(--text-primary);
+            border-radius: 0.25rem;
+        }
+
+        .node:nth-child(2) .node-bar {
+            background: #404040;
+        }
+
+        .node:nth-child(2) .node-content {
+            background: white;
+        }
+
+        .shield-icon {
+            color: white;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .localhost-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            color: white;
+            font-family: monospace;
+            font-size: 0.875rem;
+            letter-spacing: -0.025em;
+        }
+
+        .capability-content {
+            flex: 1;
+        }
+
+        .capability-title {
+            font-size: 1.875rem;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-desc {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.625;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #404040;
+            font-weight: 500;
+        }
+
+        .feature-item svg {
+            width: 1rem;
+            height: 1rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .info-box {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box-text {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.625;
+        }
+
+        /* Personas Section */
+        .personas {
+            position: relative;
+            z-index: 10;
+            padding: 8rem 0;
+            background: var(--bg-white);
+        }
+
+        .personas-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem 3rem;
+        }
+
+        .persona-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .persona-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--bg-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .persona-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .persona-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .persona-desc {
+            color: var(--text-secondary);
+            line-height: 1.625;
+            font-size: 0.9375rem;
+        }
+
+        /* Download CTA */
+        .download {
+            position: relative;
+            z-index: 10;
+            padding: 8rem 0;
+            background: var(--bg-white);
+        }
+
+        .download-card {
+            background: black;
+            border-radius: 3rem;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .download-icon {
+            width: 2rem;
+            height: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .download-title {
+            font-size: 2.25rem;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-desc {
+            font-size: 1.125rem;
+            color: #a3a3a3;
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: -0.025em;
+        }
+
+        .download-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            max-width: 28rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item svg {
+            width: 0.875rem;
+            height: 0.875rem;
+        }
+
+        /* FAQ Section */
+        /*.faq {
+            position: relative;
+            z-index: 10;
+            padding: 8rem 0 4rem 0;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .faq-roasted {
+            position: relative;
+            z-index: 10;
+            padding: 4rem 0 8rem 0;
+            background: var(--bg-light);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .faq-item-roasted {
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            background: rgba(254, 242, 242, 0.3);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            transition: background 150ms;
+        }
+
+        .faq-question:hover {
+            background: rgba(250, 250, 250, 0.5);
+        }
+
+        .faq-question svg {
+            width: 1rem;
+            height: 1rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 300ms;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+            color: var(--text-primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 300ms ease-in-out;
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 24rem;
+            opacity: 1;
+        }
+
+        .faq-answer-content {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.625;
+        }*/
+
+        .faq {
+            position: relative;
+            z-index: 10;
+            padding: 8rem 0;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            transition: all 200ms ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 20px -5px rgba(59, 130, 246, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            transition: background 150ms;
+        }
+
+        .faq-question:hover {
+            background: rgba(250, 250, 250, 0.5);
+        }
+
+        .faq-question svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 300ms;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+            color: var(--accent-blue);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 300ms ease-in-out;
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 20rem;
+            opacity: 1;
+        }
+
+        .faq-answer-content {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.625;
+        }
+
+        .faq-roast {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid var(--accent-amber);
+            border-radius: 0 0.5rem 0.5rem 0;
+            font-size: 0.8125rem;
+            color: #92400e;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding-top: 6rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 20rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+        }
+
+        .footer-logo-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo-icon svg {
+            width: 0.75rem;
+            height: 0.75rem;
+            color: white;
+        }
+
+        .footer-logo-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .footer-desc {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.625;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-column-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            text-decoration: none;
+            transition: color 150ms;
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            position: relative;
+            display: flex;
+            width: 0.5rem;
+            height: 0.5rem;
+        }
+
+        .status-dot-inner {
+            position: relative;
+            display: inline-flex;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+        }
+
+        .status-dot-ping {
+            position: absolute;
+            display: inline-flex;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (min-width: 640px) {
+            .hero {
+                padding-top: 13rem;
+                padding-bottom: 8rem;
+            }
+
+            .hero-title {
+                font-size: 4.5rem;
+            }
+
+            .hero-actions {
+                flex-direction: row;
+            }
+
+            .mockup-body {
+                height: 600px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .download-card {
+                padding: 6rem;
+            }
+
+            .download-title {
+                font-size: 3.75rem;
+            }
+
+            .download-actions {
+                flex-direction: row;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-links, .nav-actions {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .bento-card-wide {
+                grid-column: span 2;
+            }
+
+            .bento-card-row {
+                flex-direction: row;
+                align-items: center;
+                gap: 3rem;
+            }
+
+            .bento-visual {
+                margin-top: 0;
+            }
+
+            .capability-row {
+                flex-direction: row;
+                gap: 6rem;
+            }
+
+            .capability-row.reverse {
+                flex-direction: row-reverse;
+            }
+
+            .capability-visual {
+                aspect-ratio: 4/3;
+            }
+
+            .personas-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-links {
+                justify-content: flex-end;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .mockup-sidebar {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-links {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+
+            <div class="nav-links">
+                <button class="nav-link" onclick="scrollToSection('architecture')">Architecture</button>
+                <button class="nav-link" onclick="window.location.href='tech.html'">Technologies</button>
+                <!--<button class="nav-link" onclick="scrollToSection('capabilities')">Capabilities</button>-->
+                <button class="nav-link" onclick="scrollToSection('faq')">FAQ</button>
+                <button class="nav-link" onclick="window.location.href='docs.html'">Documentation</button>
+                
+                <!---<button class="nav-link" onclick="scrollToSection('roasted-faq')" style="color: var(--accent-red);">Roasted FAQ 🔥</button>--->
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary" onclick="scrollToSection('download')">
+                    Download
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="mobile-nav-link" onclick="scrollToSection('architecture')">Architecture</button>
+            <button class="mobile-nav-link" onclick="window.location.href='tech.html'">Technologies</button>
+            <button class="mobile-nav-link" onclick="scrollToSection('faq')">FAQ</button>
+            <button class="mobile-nav-link" onclick="window.location.href='docs.html'">Documentation</button>
+            <button class="btn btn-primary" style="margin-top: 1rem;" onclick="scrollToSection('download')">Download for Free</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="fade-section" style="transition-delay: 0ms;">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span style="color: #10b981;">NGIBS v2.3 is now available</span>
+                </div>
+            </div>
+
+            <div class="fade-section" style="transition-delay: 100ms;">
+                <h1 class="hero-title">
+                    Meet NGIBS. The Next-Gen<br>
+                    <span>Intelligent Browsing System.</span>
+                </h1>
+            </div>
+
+            <div class="fade-section" style="transition-delay: 200ms;">
+                <p><strong>"The Software That Thinks, Not Just Displays."</strong></p>
+                <p class="hero-description">
+                    Stop searching. Start reasoning. NGIBS combines local LLMs, live web scraping, deep recursive research, and long-term memory into one powerful, fully localized desktop app. 
+                </p>
+            </div>
+
+            <div class="fade-section" style="transition-delay: 300ms;">
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="scrollToSection('download')">
+                        Download for Windows
+                    </button>
+                    <button class="btn btn-outline btn-lg" onclick="scrollToSection('architecture')">
+                        Explore Features
+                    </button>
+                </div>
+            </div>
+
+            <div class="fade-section" style="transition-delay: 500ms;">
+                <div class="mockup-container">
+                    <div class="mockup-glow"></div>
+                    <div class="mockup">
+                        <div class="mockup-header">
+                            <div class="window-controls">
+                                <div class="window-dot" style="background: #ff5f56;"></div>
+                                <div class="window-dot" style="background: #ffbd2e;"></div>
+                                <div class="window-dot" style="background: #27c93f;"></div>
+                            </div>
+                            <div class="mockup-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-emerald);"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                Engine: Ollama (Mistral-7b)
+                            </div>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-sidebar">
+                                <button class="new-chat-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    New Chat Space
+                                </button>
+                                <div class="sidebar-title">
+                                    Chat History
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor: pointer;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                </div>
+                                <div class="sidebar-item active">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                    <span>AI Market Analysis</span>
+                                </div>
+                                <div class="sidebar-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                    <span>Local Qdrant Setup Docs</span>
+                                </div>
+                                <div class="sidebar-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                    <span>Web Scraping Py Script</span>
+                                </div>
+                            </div>
+                            <div class="mockup-chat">
+                                <div class="chat-messages">
+                                    <div class="message-user">
+                                        Compile a deep research report on the efficiency of local LLMs vs Cloud models. Save it as a PDF.
+                                    </div>
+                                    <div class="message-system">
+                                        <div class="system-header">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                                            Deep Search Protocol Initiated (3 Recursive Loops)
+                                        </div>
+                                        <div class="system-content">
+                                            <p style="color: #a3a3a3; font-family: monospace; font-size: 0.8rem; margin-bottom: 1rem;">
+                                                > Using DuckDuckGo API to scrape 15 domains...<br>
+                                                > Passing HTML through BeautifulSoup...<br>
+                                                > Reasoning loop 1 complete. Synthesizing citations...
+                                            </p>
+                                            <p>
+                                                I have completed the deep research loop. Based on the aggregated data from 12 valid sources, local LLMs drastically reduce latency (0ms network roundtrip) but require significant VRAM overhead compared to API calls <span class="citation">1</span> <span class="citation">2</span>. 
+                                            </p>
+                                            <div class="file-export-card">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                                                LLM_Efficiency_Report.pdf generated successfully.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-input">
+                                    <div class="search-mode-toggles">
+                                        <button class="mode-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Quick
+                                        </button>
+                                        <button class="mode-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Live
+                                        </button>
+                                        <button class="mode-btn active-deep">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Deep
+                                        </button>
+                                        <button class="mode-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-9 5 18 3-10h6"/></svg> Context
+                                        </button>
+                                    </div>
+                                    <div class="input-container">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                        <input type="text" placeholder="Ask follow up or attach files..." disabled>
+                                        <button class="send-btn">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">0ms</div>
+                <div class="stat-label">Cloud Latency</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">Infinite</div>
+                <div class="stat-label">Advance Memory</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Data Privacy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">Ollama</div>
+                <div class="stat-label">Native Engine</div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="architecture" id="architecture">
+        <div class="container">
+            <div class="fade-section section-header">
+                <h2 class="section-title">
+                    Four modes of reasoning.<br>
+                    <span>One uncompromising UI.</span>
+                </h2>
+            </div>
+
+            <div class="bento-grid">
+                <div class="fade-section bento-card bento-card-wide" style="transition-delay: 0ms;">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <h3 class="bento-title">Quick Search & Live Search</h3>
+                    <p class="bento-desc"><strong>Quick Search</strong> hits your pre-trained LLM instantly with session memory. Need real-time data? <strong>Live Search</strong> intercepts the query, hits the DuckDuckGo API, Wikipedia, and Beautifulsoup to fetch the feed, then the LLM answers with verified sources.</p>
+                </div>
+
+                <!---<div class="fade-section bento-card bento-card-dark" style="transition-delay: 100ms;">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                    <h3 class="bento-title">Deep Search & Reports</h3>
+                    <p class="bento-desc">Trigger a recursive reasoning loop. NGIBS fetches, cross-references, and synthesizes data into a final output file.</p>
+                    <div class="bento-tags" style="margin-top: 1rem;">
+                        <span class="tag" style="background: rgba(255,255,255,0.1); color: white; border: none;">.MD</span>
+                        <span class="tag" style="background: rgba(255,255,255,0.1); color: white; border: none;">.PDF</span>
+                        <span class="tag" style="background: rgba(255,255,255,0.1); color: white; border: none;">.DOCX</span>
+                    </div>
+                </div>--->
+
+                <div class="fade-section bento-card bento-card-amber" style="transition-delay: 100ms;">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <h3 class="bento-title">Deep Research Reports</h3>
+                    <p class="bento-desc">Trigger a recursive reasoning loop. NGIBS fetches, cross-references, and synthesizes data into a final output file.</p>
+                    <div class="bento-tags">
+                        <span class="tag">.MD</span>
+                        <span class="tag">.PDF</span>
+                        <span class="tag">.DOCX</span>
+                    </div>
+                </div>
+
+                <div class="fade-section bento-card" style="transition-delay: 200ms;">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                    <h3 class="bento-title">Context Aware Memory</h3>
+                    <p class="bento-desc">Never repeat yourself. NGIBS manages short-term conversational context and long-term vector-based memory.</p>
+                </div>
+
+                <div class="fade-section bento-card bento-card-wide bento-card-row" style="transition-delay: 300ms;">
+                    <div style="flex: 1;">
+                        <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <h3 class="bento-title">Absolute Control Over LLMs</h3>
+                        <p class="bento-desc">Through the built-in settings UI, you can pull new models via Ollama, delete old ones, swap models mid-chat, and adjust the system tone dynamically. It's your AI, you dictate the rules.</p>
+                    </div>
+                    <div class="bento-visual">
+                        <div class="visual-bar" style="width: 100%;"></div>
+                        <div class="visual-bar" style="width: 80%;"></div>
+                        <div class="visual-bar" style="width: 60%;"></div>
+                        <div class="visual-bar" style="width: 90%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="capabilities" id="capabilities">
+        <div class="container">
+            <div class="capability-row">
+                <div class="fade-section capability-visual fade-left">
+                    <div class="node-graph">
+                        <div class="node">
+                            <div class="node-bar"></div>
+                            <div class="node-content"></div>
+                        </div>
+                        <div class="node">
+                            <div class="node-bar"></div>
+                            <div class="node-content"></div>
+                        </div>
+                        <div class="node">
+                            <div class="node-bar"></div>
+                            <div class="node-content"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-section capability-content fade-right">
+                    <h2 class="capability-title">
+                        Agentic workflows.<br>
+                        Beyond simple prompting.
+                    </h2>
+                    <p class="capability-desc">
+                        Standard LLMs guess the answer. NGIBS breaks down complex questions into sub-queries, independently searches for each, verifies facts, and compiles a logically sound report. 
+                    </p>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            Attach files directly into the chat context.
+                        </li>
+                        <li class="feature-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            Multi-step reasoning with self-correction.
+                        </li>
+                        <li class="feature-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            DuckDuckGo API & Wikipedia Module integration.
+                        </li>
+                        <li class="feature-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            Create, switch, and manage multiple chat spaces.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="capability-row reverse">
+                <div class="fade-section capability-visual capability-visual-dark fade-right">
+                    <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                    <div class="localhost-badge">localhost:11434 / offline</div>
+                </div>
+                <div class="fade-section capability-content fade-left">
+                    <h2 class="capability-title">
+                        Your data is yours.<br>
+                        Air-gapped security.
+                    </h2>
+                    <p class="capability-desc">
+                        Working with proprietary code, confidential documents, or patient data? NGIBS guarantees privacy because the engine is installed directly on your machine.
+                    </p>
+                    <div class="info-box">
+                        <h4 class="info-box-title">The Offline Guarantee</h4>
+                        <p class="info-box-text">When Live Search is disabled, NGIBS makes absolutely zero external network requests. Your data cannot be used to train external models.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="personas">
+        <div class="container">
+            <div class="fade-section section-header">
+                <h2 class="section-title">Built for people who take privacy seriously.</h2>
+            </div>
+
+            <div class="personas-grid">
+                <div class="fade-section persona-card" style="transition-delay: 0ms;">
+                    <div class="persona-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3 class="persona-title">Software Engineers</h3>
+                    <p class="persona-desc">Debug offline. Upload complex documentation files, switch between various LLM models, and ensure your proprietary code blocks stay out of cloud server logs.</p>
+                </div>
+
+                <div class="fade-section persona-card" style="transition-delay: 100ms;">
+                    <div class="persona-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                    </div>
+                    <h3 class="persona-title">Academic Researchers</h3>
+                    <p class="persona-desc">Synthesize literature reviews instantly. NGIBS's Deep Search recursively scours the web, generating clean PDFs or Markdown files with mapped citations.</p>
+                </div>
+
+                <div class="fade-section persona-card" style="transition-delay: 200ms;">
+                    <div class="persona-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                    </div>
+                    <h3 class="persona-title">Data Analysts</h3>
+                    <p class="persona-desc">Compile market research with Live Search. Connect the dots across dozens of web sources using short-term/long-term context-aware memory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---<section class="download" id="download">
+        <div class="container">
+            <div class="fade-section">
+                <div class="download-card">
+                    <svg class="download-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                    <h2 class="download-title">Ready to upgrade your workflow?</h2>
+                    <p class="download-desc">Developed by Jaiho Labs. Join professionals taking back control of their data. Python powered, fully local architecture, available today.</p>
+                    
+                    <div class="download-actions">
+                        <button class="btn btn-white btn-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                            Download for Windows
+                        </button>
+                    </div>
+
+                    <div class="download-meta">
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Secure
+                        </span>
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            Powered by Ollama
+                        </span>
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+                            8GB RAM Min
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>--->
+
+    <section class="download" id="download">
+        <div class="container">
+            <div class="fade-section">
+                <div class="download-card">
+                    <div class="download-label"><span style="display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #10b981;
+    margin-bottom: 1rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        Get Started</span>
+                    </div>
+                    <!--<svg class="download-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                    --->
+                    <h2 class="download-title">Stop renting your intelligence.</h2>
+                    <p class="download-desc">Join thousands who've taken back control. NGIBS is free, open-source, and runs entirely on your hardware. No credit card. No cloud account. No excuses.</p>
+                    
+                    <!---<div class="download-actions">
+                        <button class="btn btn-white btn-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                            Download for Windows
+                        </button>
+                        <button class="btn btn-outline btn-lg" style="background: transparent; color: white; border-color: rgba(255,255,255,0.2);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                            View Source on GitHub
+                        </button>
+                    </div>--->
+                    <div class="download-actions">
+    
+    <button class="btn btn-white btn-lg"
+            onclick="window.open('https://jaiho-labs.onrender.com/pages/coming_soon_products/under_cons.html', '_blank')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="3" rx="2"/>
+            <line x1="8" x2="16" y1="21" y2="21"/>
+            <line x1="12" x2="12" y1="17" y2="21"/>
+        </svg>
+        Download for Windows
+    </button>
+
+    <button class="btn btn-outline btn-lg"
+            style="background: transparent; color: white; border-color: rgba(255,255,255,0.2);"
+            onclick="window.open('https://github.com/avarshvir/ngibs.git', '_blank')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            View Source on GitHub
+    </button>
+
+</div>
+
+                    <div class="download-meta">
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            MIT Licensed
+                        </span>
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            Requires Ollama
+                        </span>
+                        <span class="meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+                            8GB RAM Minimum
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!---<section class="faq" id="faq">
+        <div class="container" style="max-width: 48rem;">
+            <div class="fade-section section-header" style="margin-bottom: 3rem;">
+                <h2 class="section-title">Standard FAQ</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="fade-section faq-item" style="transition-delay: 0ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What technologies are used under the hood?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            NGIBS is built heavily on Python. The UI is powered by PyQt6. The AI workflows rely on LangChain, PyTorch, and ChromaDB for local vector embeddings. Ollama serves as the backend engine, and web scraping utilizes BeautifulSoup and specific Search APIs (like DuckDuckGo).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 50ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Where is my data stored?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Locally. Your vector databases, chat histories, attached files, and loaded models exist strictly on your hard drive. NGIBS operates on an offline-first philosophy.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 100ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Can I change the LLM models?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes. The software features a built-in settings menu where you can seamlessly pull new models, delete models to save space, switch models mid-conversation, and adjust the system tone dynamically.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-roasted" id="roasted-faq">
+        <div class="container" style="max-width: 48rem;">
+            <div class="fade-section section-header" style="margin-bottom: 3rem;">
+                <h2 class="section-title">The Unfiltered FAQ <span style="color: var(--accent-red);">(Roasted)</span></h2>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">For those who need it spelled out.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="fade-section faq-item faq-item-roasted" style="transition-delay: 0ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Why not just use ChatGPT in my browser?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Sure, if you love renting your brain, getting your proprietary data harvested to train next year's model, and losing all your context every time a tab crashes. NGIBS runs locally. Your data stays yours. 
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item faq-item-roasted" style="transition-delay: 50ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Isn't "Deep Search" just a fancy Google search?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            If by "Google search" you mean automatically scraping 15 web pages, reasoning over the raw text, filtering out SEO garbage, and recursively compiling a fully cited Markdown report while you sip coffee... then sure, it's exactly the same.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item faq-item-roasted" style="transition-delay: 100ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Why does it look like an IDE instead of a simple chat box?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Because NGIBS isn't a toy. It's built for software engineers, researchers, and analysts who need to manage vector memories, attach files, switch chat spaces, and control their LLMs. If you just want a magic 8-ball, go use a cloud bot.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> --->
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="fade-section section-header">
+                <h2 style="font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.1;
+            max-width: 42rem;
+            margin: 0 auto;">Questions? We've got answers.<br><span style="color: var(--text-muted);"><center>And some opinions.</center></span></h2>
+            </div>
+            <div class="faq-list">
+                <div class="fade-section faq-item" style="transition-delay: 0ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How is this different from ChatGPT or Claude?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            ChatGPT is a oracle you pray to in the cloud. NGIBS is a tool you own. We don't store your data, we can't ban you, and we won't change our model behavior overnight. Plus, we actually cite sources instead of hallucinating them.
+                            <div class="faq-roast">"But ChatGPT is free!" — You pay with your data, your privacy, and your dignity when it confidently tells you the wrong answer.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 50ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Do I need an internet connection?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Only for Live Search mode. Quick Search, Context memory, and file analysis work entirely offline. You could run NGIBS in a Faraday cage if you wanted to. (We don't judge your threat model.)
+                            <div class="faq-roast">"What if I need to Google something?" — That's what Live Search is for. But yes, you'll need to reconnect to the scary internet for that.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 100ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Is my GPU good enough?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            If you can run Ollama, you can run NGIBS. We support everything from 3B parameter models (runs on a potato) to 70B monsters (requires actual hardware). CPU-only mode works fine for Quick Search, though Deep Search might test your patience.
+                            <div class="faq-roast">"I have a GTX 750 Ti." — Stick to Quick Search. Please. For your own sanity.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 150ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Where is my data stored?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            On your hard drive. In a local ChromaDB instance. Vector embeddings, chat histories, and uploaded files never leave your machine. You can delete everything with one click in Settings, or manually nuke the database folder like a true digital survivalist.
+                            <div class="faq-roast">"But what if I want cloud sync?" — Then use something else. Seriously. We don't do that here.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 200ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Can I use my own models?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Absolutely. NGIBS is Ollama-native. Pull any GGUF model from the Ollama library or import your own finetunes. Switch between a fast 3B model for quick queries and a smart 70B for deep research—mid-conversation if you want.
+                            <div class="faq-roast">"I finetuned a model on my company's codebase." — Perfect. That's exactly what this was built for.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 250ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Is this really free? What's the catch?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            MIT licensed. No telemetry. No premium tier. No venture capitalists demanding "user engagement metrics." We built this because we were tired of renting our own tools.
+                            <div class="faq-roast">"How do you make money?" — We don't. Shocking, we know. If you feel guilty, star the repo or send a thank-you note.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-section faq-item" style="transition-delay: 300ms;">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Will this replace my browser?
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            NGIBS isn't a browser—it's a research operating system. You still need Chrome to doomscroll Twitter. But for actual work? Research, analysis, coding, writing? NGIBS replaces 90% of what you use ChatGPT + Google + Notion for.
+                            <div class="faq-roast">"I use 47 browser tabs for research." — We know. That's why we built this. Close the tabs. Breathe.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">NGIBS</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System. Privacy, Speed, and Security.</p>
+                    
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="https://jaiho-labs.onrender.com/pages/coming_soon_products/under_cons.html" class="footer-link">Download</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                        <a href="https://github.com/avarshvir/ngibs.git" class="footer-link">GitHub Repository</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link">Model Guide</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                        <a href="ref.html" class="footer-link">Reference</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="status">
+                    <span class="status-dot">
+                        <span class="status-dot-ping"></span>
+                        <span class="status-dot-inner"></span>
+                    </span>
+                    Developed by Arshvir
+                </div>
+                <p class="footer-copyright">© 2026 NGIBS. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll handling for navbar
+        let isScrolled = false;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY > 40;
+            if (scrolled !== isScrolled) {
+                isScrolled = scrolled;
+                if (scrolled) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // Mobile menu toggle
+        let mobileMenuOpen = false;
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.querySelector('.menu-icon');
+        const closeIcon = document.querySelector('.close-icon');
+
+        function toggleMobileMenu() {
+            mobileMenuOpen = !mobileMenuOpen;
+            if (mobileMenuOpen) {
+                mobileMenu.classList.add('active');
+                menuIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+            } else {
+                mobileMenu.classList.remove('active');
+                menuIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            }
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                if (mobileMenuOpen) {
+                    toggleMobileMenu();
+                }
+            }
+        }
+
+        // FAQ toggle
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all FAQs in the same section
+            const parentList = item.parentElement;
+            parentList.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Intersection Observer for fade animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade sections
+        document.querySelectorAll('.fade-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

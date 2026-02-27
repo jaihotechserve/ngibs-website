@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technologies - NGIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    
+    <style>
+        /* Small addition to ensure external links in bento cards look clean */
+        .bento-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: opacity 150ms;
+        }
+        .bento-link:hover {
+            opacity: 0.8;
+        }
+        .bento-card-dark .bento-link {
+            color: #60a5fa; /* Lighter blue for dark cards */
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tech.html" class="nav-link" style="color: var(--text-primary);">Technologies</a>
+                <a href="docs.html" class="nav-link">Documentation</a>
+                <a href="model_guide.html" class="nav-link">Model Guide</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="tech.html" class="mobile-nav-link">Technologies</a>
+            <a href="docs.html" class="mobile-nav-link">Documentation</a>
+            <a href="model_guide.html" class="mobile-nav-link">Model Guide</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="fade-section">
+                <h1 class="page-title">Under the Hood</h1>
+                <p class="page-subtitle">NGIBS is powered by an advanced open-source stack designed for zero-latency, local AI execution and deep web reasoning.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="prose-section" style="padding-bottom: 0;">
+        <div class="prose-container fade-section">
+            <h2>Core AI Paradigms</h2>
+            <p>At its heart, NGIBS is not just a software application; it is an orchestrator of modern artificial intelligence frameworks. We leverage several key technologies to make local reasoning possible:</p>
+            <ul>
+                <li><strong>Artificial Intelligence (AI) & Machine Learning (ML):</strong> NGIBS utilizes pre-trained neural networks to understand natural language, execute logic, and parse complex web data into structured formats.</li>
+                <li><strong>Large Language Models (LLMs):</strong> The brain of the application. By running LLMs locally, the system reads and generates text with high contextual awareness without relying on cloud processing.</li>
+                <li><strong>Retrieval-Augmented Generation (RAG):</strong> We map documents, chat histories, and scraped web data into multi-dimensional vectors. This allows the AI to "remember" and retrieve precise facts from massive datasets instantly.</li>
+                <li><strong>Agentic Reasoning:</strong> Unlike standard chatbots, NGIBS uses autonomous recursive loops (in Deep Search) to break down tasks, search the web, critique its own findings, and compile final reports.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="architecture" style="padding-top: 4rem;">
+        <div class="container">
+            <div class="fade-section section-header" style="margin-bottom: 3rem;">
+                <h2 class="section-title">The Technology Stack</h2>
+            </div>
+
+            <div class="bento-grid">
+                
+                <div class="fade-section bento-card">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                    <h3 class="bento-title">Python</h3>
+                    <p class="bento-desc">The primary language driving NGIBS. It acts as the glue that binds the user interface, web scraping modules, and AI inference engines together.</p>
+                    <a href="https://www.python.org/" target="_blank" class="bento-link">Learn about Python <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                </div>
+
+                <div class="fade-section bento-card bento-card-dark">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                    <h3 class="bento-title">C++ & llama.cpp</h3>
+                    <p class="bento-desc">While the logic is written in Python, the raw neural network inference relies heavily on optimized C++ (via llama.cpp) to execute billion-parameter LLMs fast on standard CPU/GPUs.</p>
+                    <a href="https://github.com/ggerganov/llama.cpp" target="_blank" class="bento-link">Explore llama.cpp <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                </div>
+
+                <div class="fade-section bento-card">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><path d="M9 21V9"/></svg>
+                    <h3 class="bento-title">PyQt6</h3>
+                    <p class="bento-desc">The core user interface is built natively using PyQt6. This ensures deep OS integration, cross-platform stability (Windows/Linux/Mac), and a highly responsive desktop experience.</p>
+                    <a href="https://riverbankcomputing.com/software/pyqt/" target="_blank" class="bento-link">Learn about PyQt6 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                </div>
+
+                <div class="fade-section bento-card bento-card-wide" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 1px solid rgba(245, 158, 11, 0.2);">
+                    <svg class="bento-icon" style="color: #d97706;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    <h3 class="bento-title" style="color: #92400e;">Ollama Native Engine</h3>
+                    <p class="bento-desc" style="color: #b45309;">We use Ollama as our local inference server. NGIBS talks directly to the local API, allowing seamless hot-swapping, pulling, and deletion of GGUF models like Llama 3 and Mistral.</p>
+                    <a href="https://ollama.com/" target="_blank" class="bento-link" style="color: #92400e;">Visit Ollama <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                </div>
+
+                <div class="fade-section bento-card">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <h3 class="bento-title">LangChain & ChromaDB</h3>
+                    <p class="bento-desc">Complex reasoning loops, tool-calling, and semantic memory retrieval are orchestrated by LangChain. Context vectors are stored securely in a local ChromaDB instance.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://www.langchain.com/" target="_blank" class="bento-link">LangChain <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                        <a href="https://www.trychroma.com/" target="_blank" class="bento-link">ChromaDB <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                    </div>
+                </div>
+
+                <div class="fade-section bento-card">
+                    <svg class="bento-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    <h3 class="bento-title">BeautifulSoup & APIs</h3>
+                    <p class="bento-desc">For Live Search, NGIBS uses the DuckDuckGo API and Wikipedia modules to fetch URLs, then aggressively parses DOM trees via BeautifulSoup to inject pure text into the context.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://pypi.org/project/beautifulsoup4/" target="_blank" class="bento-link">BeautifulSoup <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">Jaiho Labs</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="tech.html" class="footer-link">Technologies</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link">Model Guide</a>
+                        <a href="ref.html" class="footer-link">Reference</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

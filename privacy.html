@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - NGIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon/site.webmanifest">
+    
+    <style>
+        .doc-alert {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent-emerald);
+            padding: 1rem 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+        .doc-alert strong {
+            color: var(--accent-emerald);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <span class="logo-text">NGIBS</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tech.html" class="nav-link">Technologies</a>
+                <a href="docs.html" class="nav-link">Documentation</a>
+                <a href="model_guide.html" class="nav-link">Model Guide</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="display: none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="tech.html" class="mobile-nav-link">Technologies</a>
+            <a href="docs.html" class="mobile-nav-link">Documentation</a>
+            <a href="model_guide.html" class="mobile-nav-link">Model Guide</a>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container fade-section">
+            <h1 class="page-title">Privacy Policy</h1>
+            <p class="page-subtitle">Effective Date: February 2026. This is the shortest, most transparent privacy policy you will ever read.</p>
+        </div>
+    </section>
+
+    <section class="prose-section">
+        <div class="prose-container fade-section">
+            <h2>Your Data is Yours. Period.</h2>
+            <p>NGIBS (Next Generation Intelligent Browsing System) <!--- by Jaiho Labs--> is engineered with an uncompromising offline-first philosophy. We believe that if software can run locally, it should run locally.</p>
+            
+            <div class="doc-alert">
+                <strong>The Bottom Line:</strong> We do not collect, store, transmit, analyze, or monetize your data. We have no servers logging your chats. We do not use telemetry.
+            </div>
+
+            <h3>1. What We Collect</h3>
+            <p><strong>Absolutely nothing.</strong> We do not require you to create an account, provide an email address, or sign in to use NGIBS. Because we do not host a cloud backend for this software, it is technically impossible for us to collect usage metrics, IP addresses, or personal information.</p>
+
+            <h3>2. Local Storage and Processing</h3>
+            <p>All data generated or processed by NGIBS remains strictly on your physical machine. This includes:</p>
+            <ul>
+                <li><strong>Chat Histories:</strong> Stored locally in your application data folder.</li>
+                <li><strong>Vector Embeddings:</strong> When you attach a file or use the "Context Aware" feature, NGIBS builds a local ChromaDB database. This database never leaves your hard drive.</li>
+                <li><strong>AI Models:</strong> Large Language Models (via Ollama) are downloaded and executed entirely on your local CPU/GPU.</li>
+            </ul>
+            <p>Because you are the sole custodian of your data, if you delete your local database or uninstall the application, your data is gone permanently. We cannot recover it for you.</p>
+
+            <h3>3. Third-Party APIs (Live & Deep Search)</h3>
+            <p>NGIBS is capable of interacting with the internet to fetch real-time data, but only when you explicitly command it to. If you use the <strong>Live Search</strong> or <strong>Deep Search</strong> features, the application will make external HTTP requests.</p>
+            <p><strong>How this works:</strong></p>
+            <ul>
+                <li>Requests are made directly from your computer's IP address to target websites (e.g., Wikipedia, DuckDuckGo API, or specific domains you query).</li>
+                <li>Your Internet Service Provider (ISP) or VPN will be able to see this traffic, just as they would if you used a standard web browser like Chrome or Firefox.</li>
+                <li>The fetched data is downloaded to your machine, parsed locally by BeautifulSoup, and fed into your local LLM. It is never routed through Jaiho Labs servers.</li>
+            </ul>
+            <p>If you wish to remain 100% air-gapped, simply disable Live Search and rely exclusively on Quick Search and local documents.</p>
+
+            <h3>4. Integrations (Ollama)</h3>
+            <p>NGIBS interfaces with <a href="https://ollama.com" target="_blank">Ollama</a> for model management. When you request to download a new model through the NGIBS Settings UI, your machine connects to Ollama's model registry to pull the necessary files. We recommend reviewing Ollama's privacy policy regarding model downloads.</p>
+
+            <h3>5. Changes to This Policy</h3>
+            <p>We won't change our core philosophy. If we ever introduce optional cloud features in the future, they will be strictly opt-in, disabled by default, and we will update this policy accordingly. Such updates will be clearly communicated in the software release notes.</p>
+
+            <h3>6. Contact</h3>
+            <p>If you have any questions about how NGIBS handles your data, or if you want to verify our claims, you are encouraged to review the open-source codebase on our GitHub repository or contact us via our Discord community.</p>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <span class="footer-logo-text">Jaiho Labs</span>
+                    </a>
+                    <p class="footer-desc">NGIBS: Next Generation Intelligent Browsing System. Privacy, Speed, and Security.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Product</h4>
+                        <a href="tech.html" class="footer-link">Technologies</a>
+                        <a href="docs.html" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="terms.html" class="footer-link">Terms of Service</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Resources</h4>
+                        <a href="model_guide.html" class="footer-link">Model Guide</a>
+                        <a href="ref.html" class="footer-link">Reference</a>
+                        <a href="community.html" class="footer-link">Community</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="status">
+                    <span class="status-dot">
+                        <span class="status-dot-ping"></span>
+                        <span class="status-dot-inner"></span>
+                    </span>
+                    A product of Jaiho Labs
+                </div>
+                <p class="footer-copyright">© 2026 NGIBS. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
